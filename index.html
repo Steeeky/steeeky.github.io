@@ -28,7 +28,7 @@ a{color:inherit}
 <body>
 
 <style>
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav{background:var(--bg);border-bottom:1px solid var(--rule)}
 nav .wrap{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding:12px max(5vw,16px)}
 nav b{font-weight:800;margin-right:auto}
 nav a{text-decoration:none;font-weight:600;font-size:15px;padding:6px 0}
@@ -59,13 +59,14 @@ nav a:hover,nav a:focus-visible{text-decoration:underline;text-underline-offset:
 </div>
 <div>
 <div class="cta"><a class="btn main" href="mailto:eopoku@opokulab.ca">eopoku@opokulab.ca</a><a class="btn" href="https://www.linkedin.com/in/emmanuel-opoku-94731a204">LinkedIn</a><a class="btn" href="https://github.com/Steeeky">GitHub</a></div>
-<div class="facts"><div><strong>6</strong><span>certifications</span></div><div><strong>3.8</strong><span>GPA, MITT 2025</span></div><div><strong>6</strong><span>lab projects</span></div></div>
+<div class="facts"><div><strong>6</strong><span>certifications</span></div><div><strong>3.8</strong><span>GPA, MITT 2025</span></div><div><strong>9</strong><span>projects</span></div></div>
 </div>
 </div></header>
 
 <style>
 .mapband{background:var(--panel);border-block:1px solid var(--rule)}
-.map{min-height:360px}
+.map{position:relative;height:clamp(320px,36vw,420px)}
+.map>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .map svg text{font:600 14px Figtree,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:5px;stroke-linejoin:round}
 .map svg .hub{font-weight:800}
 .legend{display:flex;flex-wrap:wrap;gap:10px 26px;margin:18px 0 0;padding:0;list-style:none;font-weight:600}
@@ -85,7 +86,7 @@ nav a:hover,nav a:focus-visible{text-decoration:underline;text-underline-offset:
 .sechead{font-size:clamp(30px,3.6vw,44px);margin-bottom:8px}
 .lede{color:var(--soft);margin:0 0 28px;max-width:70ch}
 .route{position:relative;padding-left:44px}
-.route::before{content:"";position:absolute;left:12px;top:10px;bottom:10px;width:10px;border-radius:5px;background:linear-gradient(var(--blue) 0 34%,var(--red) 34% 56%,var(--green) 56% 74%,var(--amber) 74% 90%,var(--green) 90%)}
+.route::before{content:"";position:absolute;left:12px;top:10px;bottom:10px;width:10px;border-radius:5px;background:var(--rule)}
 .stop{position:relative;padding:0 0 40px}
 .stop::before{content:"";position:absolute;left:-41px;top:2px;width:28px;height:28px;border-radius:50%;background:var(--bg);border:6px solid var(--c)}
 .stop h3{font-size:clamp(23px,2.4vw,28px)}
@@ -97,11 +98,19 @@ nav a:hover,nav a:focus-visible{text-decoration:underline;text-underline-offset:
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
 .tags li{font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--rule)}
 code{font-size:.92em;overflow-wrap:anywhere}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 0}
+.shots.one{grid-template-columns:minmax(0,1fr);max-width:760px}
+.shots figure{margin:0}
+.shots img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--rule)}
+.shots figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+.meta a{color:inherit}
+@media(max-width:760px){.shots{grid-template-columns:minmax(0,1fr)}}
+
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.route{padding-left:36px}.route::before{left:8px;width:8px}.stop::before{left:-36px;width:24px;height:24px;border-width:5px}}
 </style>
 <section class="band" id="projects"><div class="wrap">
 <h2 class="sechead">Projects</h2>
-<p class="lede">Hands-on work from my home lab and personal projects, most recent first.</p>
+<p class="lede">Hands-on work from my home lab, my MITT coursework and personal projects, with links to the write-ups on GitHub.</p>
 <div class="route">
 
 <article class="stop" style="--c:var(--blue);--t:var(--blueT)">
@@ -115,6 +124,7 @@ code{font-size:.92em;overflow-wrap:anywhere}
 <li>Created a break-glass Global Admin on the onmicrosoft domain, excluded from Conditional Access, and protected accounts with passkeys and Microsoft Authenticator.</li>
 <li>Made a junior admin eligible for User Administrator through Privileged Identity Management (PIM).</li>
 <li>Enrolled my own devices in Microsoft Intune, and set up a shared mailbox and email aliases.</li>
+<li>Host this portfolio on the same domain with GitHub Pages: A records and a www CNAME at GoDaddy, with an HTTPS certificate.</li>
 </ul></div>
 <div><h4>Problems I solved</h4><ul>
 <li>A username (UPN) change blocked by a duplicate proxy address: removed the alias with <code>Set-Mailbox</code>, then changed the UPN with Microsoft Graph <code>Update-MgUser</code>.</li>
@@ -124,6 +134,25 @@ code{font-size:.92em;overflow-wrap:anywhere}
 </ul></div>
 </div>
 <ul class="tags"><li>Exchange Online</li><li>Entra ID</li><li>Conditional Access</li><li>PIM</li><li>Intune</li><li>Microsoft Graph PowerShell</li><li>DNS</li></ul>
+</article>
+
+<article class="stop" style="--c:var(--red);--t:var(--redT)">
+<h3>Hospital network design, MITT capstone</h3>
+<p class="meta">Network and security · team project · <a href="https://github.com/Steeeky/capstone-project">GitHub repo</a></p>
+<div class="cols">
+<div><h4>What we built</h4><ul>
+<li>Designed the network for a hospital with six VLANs (10 to 60), each routed through its own subinterface.</li>
+<li>Added gateway redundancy with VRRP across two routers (priority 110 on the primary, 100 on the backup), sharing a virtual gateway in every VLAN.</li>
+<li>Built Windows Server services: Active Directory with organizational units and department security groups, a DHCP scope for each VLAN, and DNS.</li>
+<li>Deployed a Cisco ASA as the border firewall with NAT/PAT and deny-by-default access lists that only allow HTTPS and DNS.</li>
+</ul></div>
+<div><h4>Security design</h4><ul>
+<li>RADIUS through Network Policy Server, so only members of the IT Staff group can sign in to the wireless network with their domain accounts.</li>
+<li>Certificate-based Wi-Fi (EAP-TLS) using an internal Active Directory Certificate Services CA, with certificates enrolled automatically through Group Policy.</li>
+<li>Also in the repo: Cisco Packet Tracer designs for a hotel, a university campus, a bank and a branch office.</li>
+</ul></div>
+</div>
+<ul class="tags"><li>VLANs</li><li>VRRP</li><li>Cisco ASA</li><li>Active Directory</li><li>DHCP and DNS</li><li>NPS and RADIUS</li><li>AD CS</li><li>Packet Tracer</li></ul>
 </article>
 
 <article class="stop" style="--c:var(--red);--t:var(--redT)">
@@ -144,34 +173,101 @@ code{font-size:.92em;overflow-wrap:anywhere}
 <ul class="tags"><li>FortiGate</li><li>Cisco IOS</li><li>Switching and routing</li><li>Active Directory</li><li>Splunk</li><li>Ansible</li></ul>
 </article>
 
-<article class="stop" style="--c:var(--green);--t:var(--greenT)">
-<h3>DevOps challenge on AWS</h3>
-<p class="meta">Linux, automation and cloud · documented on GitHub</p>
+<article class="stop" style="--c:var(--blue);--t:var(--blueT)">
+<h3>Windows Server administration labs</h3>
+<p class="meta">Microsoft and identity · <a href="https://github.com/Steeeky/Comptia-Server">GitHub repo</a></p>
 <div class="cols">
 <div><h4>What I built</h4><ul>
-<li>Worked through a six-day DevOps challenge, deploying an application with EC2, CodeArtifact and CodeDeploy.</li>
-<li>Protected the app on EC2 with Cloudflare Zero Trust, using Gateway DNS filtering and Access policies.</li>
-<li>Wrote up each day's work and what I learned.</li>
+<li>Built an Active Directory domain, then created organizational units, groups and users.</li>
+<li>Applied Group Policy, including forcing users to change their password at sign-in.</li>
+<li>Set up DHCP, a file server, Windows Server Backup and remote management of servers.</li>
+<li>Created a RAID 5 volume across three disks and joined an Ubuntu server to the Active Directory domain.</li>
+<li>Completed two case studies and a final skills assessment covering these tasks together.</li>
+</ul></div>
+<div><h4>Problems I solved</h4><ul>
+<li>"Extend Volume" was greyed out on C:. Found that a recovery partition sat between C: and the free space, which Disk Management can't extend across.</li>
+</ul></div>
+</div>
+<div class="shots">
+<figure><a href="images/windows-raid5.jpg"><img src="images/windows-raid5.jpg" alt="Disk Management showing a RAID 5 volume across three dynamic disks" loading="lazy"></a><figcaption>RAID 5 volume across three disks in Disk Management.</figcaption></figure>
+<figure><a href="images/ubuntu-domain-join.jpg"><img src="images/ubuntu-domain-join.jpg" alt="Ubuntu terminal signed in with a domain account, showing domain group membership" loading="lazy"></a><figcaption>Ubuntu server signed in with a domain account after joining Active Directory.</figcaption></figure>
+</div>
+<ul class="tags"><li>Windows Server</li><li>Active Directory</li><li>Group Policy</li><li>DHCP</li><li>RAID</li><li>Linux domain join</li></ul>
+</article>
+
+<article class="stop" style="--c:var(--blue);--t:var(--blueT)">
+<h3>Exchange Server messaging labs</h3>
+<p class="meta">Microsoft and identity · <a href="https://github.com/Steeeky/Microsoft365_LAB">GitHub repo</a></p>
+<div class="cols">
+<div><h4>What I built</h4><ul>
+<li>Ran Exchange Server with a domain controller and a Windows 10 client in VMware.</li>
+<li>Renamed and moved mailbox databases and transaction logs to another drive, and created mailboxes in bulk.</li>
+<li>Delegated the Help Desk admin role with role-based access control (RBAC) and confirmed what the user could and couldn't change.</li>
+<li>Set up public folders with different permission levels for different users.</li>
+</ul></div>
+<div><h4>Mail flow rules</h4><ul>
+<li>Tagged emails from outside the organization with [External] and a phishing warning.</li>
+<li>Rejected messages with executable attachments and notified the recipient.</li>
+<li>Added a company-wide email signature.</li>
+<li>Managed Exchange with PowerShell as well as the admin center.</li>
+</ul></div>
+</div>
+<div class="shots">
+<figure><a href="images/exchange-rbac.jpg"><img src="images/exchange-rbac.jpg" alt="PowerShell output of Get-RoleGroup listing Exchange admin role groups" loading="lazy"></a><figcaption>Reviewing Exchange admin role groups with <code>Get-RoleGroup</code>.</figcaption></figure>
+<figure><a href="images/exchange-public-folders.jpg"><img src="images/exchange-public-folders.jpg" alt="Exchange admin center setting owner permissions on a public folder" loading="lazy"></a><figcaption>Setting public folder permissions in the Exchange admin center.</figcaption></figure>
+</div>
+<ul class="tags"><li>Exchange Server</li><li>RBAC</li><li>Mail flow rules</li><li>Exchange Management Shell</li></ul>
+</article>
+
+<article class="stop" style="--c:var(--green);--t:var(--greenT)">
+<h3>Red Hat Enterprise Linux labs</h3>
+<p class="meta">Linux, automation and cloud · <a href="https://github.com/Steeeky/RHEL_LAB">GitHub repo</a></p>
+<div class="cols">
+<div><h4>What I did</h4><ul>
+<li>Worked through the Red Hat System Administration I (RH124) labs and passed the finals.</li>
+<li>Managed files, users and groups, permissions, processes, services and daemons, networking and software packages from the command line.</li>
+<li>Completed two case studies across two servers.</li>
+</ul></div>
+<div><h4>Highlight</h4><ul>
+<li>Set up SSH key-based sign-in and blocked root and password logins on a server; the lab grader passed every check.</li>
+<li>Next: preparing for the RHCSA exam.</li>
+</ul></div>
+</div>
+<div class="shots one">
+<figure><a href="images/rhel-ssh.jpg"><img src="images/rhel-ssh.jpg" alt="Red Hat lab grader output showing SSH key authentication checks passing" loading="lazy"></a><figcaption>SSH hardening lab graded as PASS.</figcaption></figure>
+</div>
+<ul class="tags"><li>RHEL</li><li>Bash</li><li>SSH</li><li>Permissions</li><li>systemd</li></ul>
+</article>
+
+<article class="stop" style="--c:var(--green);--t:var(--greenT)">
+<h3>CI/CD pipeline for a Java web app on AWS</h3>
+<p class="meta">Linux, automation and cloud · <a href="https://github.com/Steeeky/nextwork-web-project">GitHub repo</a></p>
+<div class="cols">
+<div><h4>What I built</h4><ul>
+<li>Developed a Java web app with Maven on an EC2 instance, editing it remotely from VS Code and versioning it on GitHub.</li>
+<li>Stored dependencies in AWS CodeArtifact and built the app with CodeBuild (<code>buildspec.yml</code>), producing a .war package.</li>
+<li>Deployed it to Tomcat on EC2 with CodeDeploy (<code>appspec.yml</code>), using scripts to install dependencies and start and stop the server.</li>
+<li>Protected the app with Cloudflare Zero Trust, using Gateway DNS filtering and Access policies.</li>
 </ul></div>
 <div><h4>Problems I solved</h4><ul>
 <li>Deployment issues caused by services in different regions (EC2 in ca-central-1, CodeArtifact in us-east-1).</li>
 <li>CodeDeploy deployment group targeting.</li>
 </ul></div>
 </div>
-<ul class="tags"><li>AWS EC2</li><li>CodeDeploy</li><li>CodeArtifact</li><li>Cloudflare Zero Trust</li></ul>
+<ul class="tags"><li>AWS EC2</li><li>CodeArtifact</li><li>CodeBuild</li><li>CodeDeploy</li><li>Maven</li><li>Cloudflare Zero Trust</li></ul>
 </article>
 
-<article class="stop" style="--c:var(--green);--t:var(--greenT)">
-<h3>Linux administration</h3>
-<p class="meta">Linux, automation and cloud · Red Hat and Ubuntu</p>
+<article class="stop" style="--c:var(--amber);--t:var(--amberT)">
+<h3>Odoo ERP for an automotive store</h3>
+<p class="meta">Business systems · Ghana · <a href="https://github.com/Steeeky/odoo-shop-Documentation">GitHub repo</a></p>
 <div class="cols">
-<div><h4>What I did</h4><ul>
-<li>Completed the Red Hat System Administration I (RH124) curriculum and passed the finals.</li>
-<li>Managed packages with apt, cleaned up disk space, and set file permissions and setgid directories on Ubuntu VMs.</li>
+<div><h4>What I built</h4><ul>
+<li>Set up Odoo 17 Community Edition for an automotive store in Ghana.</li>
+<li>Covered products and inventory, sales and invoices, customers, reporting, and access for several users.</li>
 </ul></div>
-<div><h4>Next</h4><ul><li>Preparing for the RHCSA exam.</li></ul></div>
+<div><h4>Write-up</h4><ul><li>Installation and setup steps are documented in the repository.</li></ul></div>
 </div>
-<ul class="tags"><li>RHEL</li><li>Ubuntu</li><li>Bash</li><li>Permissions</li></ul>
+<ul class="tags"><li>Odoo 17</li><li>ERP</li><li>Inventory</li><li>Sales</li></ul>
 </article>
 
 <article class="stop" style="--c:var(--amber);--t:var(--amberT)">
@@ -185,16 +281,6 @@ code{font-size:.92em;overflow-wrap:anywhere}
 <div><h4>Why it matters</h4><ul><li>Pairs with my ITIL training and hands-on use of NinjaOne and Jira, so I can follow a service desk's process from day one.</li></ul></div>
 </div>
 <ul class="tags"><li>Freshdesk</li><li>osTicket</li><li>ITIL</li></ul>
-</article>
-
-<article class="stop" style="--c:var(--amber);--t:var(--amberT)">
-<h3>Odoo ERP and point of sale for an automotive store</h3>
-<p class="meta">Business systems · Ghana · documented on GitHub</p>
-<div class="cols">
-<div><h4>What I built</h4><ul><li>Set up Odoo for an automotive store in Ghana, covering its business and point-of-sale needs.</li></ul></div>
-<div><h4>Write-up</h4><ul><li>Setup steps are documented on my GitHub, <a href="https://github.com/Steeeky">github.com/Steeeky</a>.</li></ul></div>
-</div>
-<ul class="tags"><li>Odoo</li><li>ERP</li><li>POS</li></ul>
 </article>
 
 </div></div></section>
@@ -235,9 +321,9 @@ code{font-size:.92em;overflow-wrap:anywhere}
 <h2 class="sechead">Skills</h2>
 <p class="lede">Grouped by the same lines as the map.</p>
 <div class="skills">
-<div class="sk" style="--c:var(--red)"><h3>Network and security</h3><p>Cisco routing and switching (CCNA), Fortinet FortiGate, VLANs, firewalls, TFTP firmware recovery, Splunk monitoring, Cisco Meraki, Microsoft Defender, SentinelOne</p></div>
-<div class="sk" style="--c:var(--blue)"><h3>Microsoft 365 and identity</h3><p>Exchange Online, Entra ID, Conditional Access, MFA and passkeys, PIM, Intune, Purview, Windows Server, Active Directory, Exchange Online and Graph PowerShell</p></div>
-<div class="sk" style="--c:var(--green)"><h3>Linux, automation and cloud</h3><p>Red Hat and Ubuntu Linux, Ansible, AWS (EC2, CodeDeploy, CodeArtifact), Azure fundamentals, Cloudflare Zero Trust, Python, SQL</p></div>
+<div class="sk" style="--c:var(--red)"><h3>Network and security</h3><p>Cisco routing and switching (CCNA), VLANs, VRRP, Cisco ASA, Fortinet FortiGate, RADIUS, TFTP firmware recovery, Splunk monitoring, Cisco Meraki, Microsoft Defender, SentinelOne</p></div>
+<div class="sk" style="--c:var(--blue)"><h3>Microsoft 365 and identity</h3><p>Exchange Online and Exchange Server, Entra ID, Conditional Access, MFA and passkeys, PIM, Intune, Purview, Windows Server, Active Directory, Group Policy, DHCP and DNS, AD CS, Exchange and Graph PowerShell</p></div>
+<div class="sk" style="--c:var(--green)"><h3>Linux, automation and cloud</h3><p>Red Hat and Ubuntu Linux, SSH hardening, Ansible, AWS (EC2, CodeArtifact, CodeBuild, CodeDeploy), Maven, Git, GitHub Pages, Azure fundamentals, Cloudflare Zero Trust, Python, SQL</p></div>
 <div class="sk" style="--c:var(--amber)"><h3>Service desk and business systems</h3><p>ITIL, Freshdesk, osTicket, NinjaOne, Jira, Veeam backups, Odoo ERP and POS, Amandy POS</p></div>
 </div>
 </div></section>
@@ -296,36 +382,30 @@ const el=document.getElementById('map');
 const draw=()=>{
  const W=el.clientWidth,H=el.clientHeight;
  const narrow=W<640;
- const padL=narrow?18:34,padR=narrow?14:30;
- const hubX=padL+(narrow?10:24),hubTop=H*0.14,hubBot=H*0.86;
- const rows=lines.map((l,i)=>hubTop+(hubBot-hubTop)*i/(lines.length-1));
- const bend=narrow?30:70;
- const startX=hubX+bend+(narrow?6:20);
- const endX=W-padR;
- const lw=narrow?8:12;
+ const hubX=narrow?22:44,top=H*(narrow?0.16:0.14),bot=H*(narrow?0.80:0.86);
+ const rows=lines.map((l,i)=>top+(bot-top)*i/(lines.length-1));
+ const midY=(top+bot)/2,barH=(bot-top)*0.62;
+ const bx=hubX+(narrow?34:80);
+ const first=bx+(narrow?26:60),last=W-(narrow?22:40);
+ const lw=narrow?8:12,r=narrow?7:10;
+ const slots=lines[0].s.length;
  let out='';
- const midY=(hubTop+hubBot)/2;
  lines.forEach((l,i)=>{
-  const y=rows[i];
-  const dy=y-midY,dx=Math.min(Math.abs(dy),bend);
-  const pts=[[hubX,midY+dy*0.35],[hubX+dx*0.4,midY+dy*0.35],[hubX+dx*0.4+Math.abs(dy*0.65),y]];
-  const bx=Math.max(pts[2][0],startX-10);
-  out+=`<path d="M${hubX} ${midY+dy*0.35} H${hubX+12} L${bx} ${y} H${endX}" fill="none" stroke="${l.c}" stroke-width="${lw}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const n=l.s.length,span=endX-startX-(narrow?40:90);
+  const y=rows[i],ys=midY+(y-midY)*0.55;
+  out+=`<path d="M${hubX} ${ys} L${bx} ${y} H${W-8}" fill="none" stroke="${l.c}" stroke-width="${lw}" stroke-linecap="round" stroke-linejoin="round"/>`;
   l.s.forEach((name,j)=>{
-   const x=startX+(narrow?24:50)+span*j/(lines[0].s.length-1);
-   const r=narrow?7:10;
+   const x=first+(last-first)*j/(slots-1);
    out+=`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--panel)" stroke="var(--ink)" stroke-width="${narrow?3:4}"/>`;
    const label=narrow?l.sh[j]:name;
    const above=narrow?(j%2===0):true;
-   const last=j===lines[0].s.length-1;
-   const anchor=narrow&&last?'end':'middle';
-   const tx=narrow&&last?x+r:x;
+   const isLast=j===slots-1;
+   const anchor=isLast?'end':(j===0?'start':'middle');
+   const tx=isLast?x+r:(j===0?x-r:x);
    out+=`<text x="${tx}" y="${above?y-r-9:y+r+19}" text-anchor="${anchor}">${label}</text>`;
   });
  });
- out+=`<rect x="${hubX-11}" y="${midY-(hubBot-hubTop)*0.35-14}" width="22" height="${(hubBot-hubTop)*0.7+28}" rx="11" fill="var(--panel)" stroke="var(--ink)" stroke-width="4"/>`;
- out+=`<text class="hub" x="${hubX-11}" y="${hubTop-14}" text-anchor="start">OpokuLab</text>`;
+ out+=`<rect x="${hubX-11}" y="${midY-barH/2}" width="22" height="${barH}" rx="11" fill="var(--panel)" stroke="var(--ink)" stroke-width="4"/>`;
+ out+=`<text class="hub" x="${hubX-11}" y="${bot+(narrow?34:30)}" text-anchor="start">OpokuLab</text>`;
  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${out}</svg>`;
 };
 const mapObs=new ResizeObserver(draw);
