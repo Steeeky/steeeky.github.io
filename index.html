@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emmanuel Opoku Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a portfolio an IT hiring manager scans in a minute
+   IDEA a metro map: each discipline is a coloured line, each project a station on it
+   PICTURE the OpokuLab network drawn as a transit map, four lines out of one interchange
+   COLOUR white, black ink; red network, blue Microsoft, green Linux and cloud, amber service desk
+   TYPE Figtree 800 for headings, Figtree for text
+   LAYOUT name and contact across the top, map full width below; one column on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#0e1116,#f1f3f6);--soft:light-dark(#4a5260,#a9b1bd);--rule:light-dark(#e3e6ea,#262c35);--panel:light-dark(#f5f6f8,#161b22);--red:#e6261f;--blue:#0a5cff;--green:#00a05a;--amber:#ffb400;--blueT:light-dark(#0a4fd6,#6f9dff);--redT:light-dark(#c81e17,#ff7a72);--greenT:light-dark(#007f47,#4fd394);--amberT:light-dark(#8a5d00,#ffcd55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding:12px max(5vw,16px)}
+nav b{font-weight:800;margin-right:auto}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:6px 0}
+nav a:hover,nav a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+</style>
+<nav aria-label="Sections"><div class="wrap"><b>Emmanuel Opoku</b><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#certs">Certifications</a><a href="#contact">Contact</a></div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.role{font-size:clamp(19px,2vw,23px);font-weight:600;margin:12px 0 0}
+.intro{color:var(--soft);max-width:62ch;margin:14px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:hover,.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink);margin-top:28px}
+.facts div{padding:12px 12px 0 0}
+.facts strong{display:block;font-size:24px;font-weight:800}
+.facts span{color:var(--soft);font-size:14px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band"><div class="wrap hero">
+<div>
+<h1>Emmanuel Opoku</h1>
+<p class="role">Network and systems administrator, Winnipeg, Manitoba</p>
+<p class="intro">I hold a Network and Systems Administrator diploma from MITT and build real infrastructure at home to practise on: a Fortinet and Cisco network, a Microsoft 365 tenant on my own domain, Linux servers, AWS deployments and self-hosted service desk tools. Each project below lists what I built and the problems I had to solve along the way.</p>
+</div>
+<div>
+<div class="cta"><a class="btn main" href="mailto:eopoku@opokulab.ca">eopoku@opokulab.ca</a><a class="btn" href="https://www.linkedin.com/in/emmanuel-opoku-94731a204">LinkedIn</a><a class="btn" href="https://github.com/Steeeky">GitHub</a></div>
+<div class="facts"><div><strong>6</strong><span>certifications</span></div><div><strong>3.8</strong><span>GPA, MITT 2025</span></div><div><strong>6</strong><span>lab projects</span></div></div>
+</div>
+</div></header>
+
+<style>
+.mapband{background:var(--panel);border-block:1px solid var(--rule)}
+.map{min-height:360px}
+.map svg text{font:600 14px Figtree,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:5px;stroke-linejoin:round}
+.map svg .hub{font-weight:800}
+.legend{display:flex;flex-wrap:wrap;gap:10px 26px;margin:18px 0 0;padding:0;list-style:none;font-weight:600}
+.legend li{display:flex;align-items:center;gap:10px}
+.legend i{width:30px;height:8px;border-radius:4px;display:inline-block}
+.maphead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 20px;margin-bottom:14px}
+.maphead h2{font-size:clamp(26px,3vw,34px)}
+.maphead p{margin:0;color:var(--soft)}
+</style>
+<section class="band mapband" aria-labelledby="maptitle"><div class="wrap">
+<div class="maphead"><h2 id="maptitle">The OpokuLab network</h2><p>Every stop is something I have set up and run myself.</p></div>
+<div class="fig map" id="map" role="img" aria-label="Transit-style map of the lab: a network line through FortiGate 60E, ISR4221, Catalyst 2960X and Splunk; a Microsoft line through Windows Server AD, Microsoft 365, Entra ID and Intune; a Linux and cloud line through Ubuntu, Ansible, AWS EC2 and Cloudflare Zero Trust; a service desk line through Freshdesk, osTicket and Odoo."></div>
+<ul class="legend"><li><i style="background:var(--red)"></i>Network and security</li><li><i style="background:var(--blue)"></i>Microsoft 365 and identity</li><li><i style="background:var(--green)"></i>Linux, automation and cloud</li><li><i style="background:var(--amber)"></i>Service desk and business systems</li></ul>
+</div></section>
+
+<style>
+.sechead{font-size:clamp(30px,3.6vw,44px);margin-bottom:8px}
+.lede{color:var(--soft);margin:0 0 28px;max-width:70ch}
+.route{position:relative;padding-left:44px}
+.route::before{content:"";position:absolute;left:12px;top:10px;bottom:10px;width:10px;border-radius:5px;background:linear-gradient(var(--blue) 0 34%,var(--red) 34% 56%,var(--green) 56% 74%,var(--amber) 74% 90%,var(--green) 90%)}
+.stop{position:relative;padding:0 0 40px}
+.stop::before{content:"";position:absolute;left:-41px;top:2px;width:28px;height:28px;border-radius:50%;background:var(--bg);border:6px solid var(--c)}
+.stop h3{font-size:clamp(23px,2.4vw,28px)}
+.meta{margin:6px 0 14px;font-weight:600;color:var(--t)}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px 36px}
+.cols h4{margin:0 0 6px;font-size:16px;font-weight:800}
+.cols ul{margin:0;padding-left:20px}
+.cols li{margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.tags li{font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--rule)}
+code{font-size:.92em;overflow-wrap:anywhere}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.route{padding-left:36px}.route::before{left:8px;width:8px}.stop::before{left:-36px;width:24px;height:24px;border-width:5px}}
+</style>
+<section class="band" id="projects"><div class="wrap">
+<h2 class="sechead">Projects</h2>
+<p class="lede">Hands-on work from my home lab and personal projects, most recent first.</p>
+<div class="route">
+
+<article class="stop" style="--c:var(--blue);--t:var(--blueT)">
+<h3>Microsoft 365 and Entra ID tenant on my own domain</h3>
+<p class="meta">Microsoft 365 and identity · opokulab.ca · 2026</p>
+<div class="cols">
+<div><h4>What I built</h4><ul>
+<li>Set up a Microsoft 365 tenant and connected my domain, opokulab.ca, verifying it with a TXT record at GoDaddy.</li>
+<li>Published MX, SPF, DKIM and DMARC records, plus Autodiscover and Intune enrollment CNAMEs, so mail is delivered and authenticated.</li>
+<li>Replaced Security Defaults with Conditional Access: MFA for admins, legacy authentication blocked, MFA for guests, and risk-based policies through Entra ID Protection.</li>
+<li>Created a break-glass Global Admin on the onmicrosoft domain, excluded from Conditional Access, and protected accounts with passkeys and Microsoft Authenticator.</li>
+<li>Made a junior admin eligible for User Administrator through Privileged Identity Management (PIM).</li>
+<li>Enrolled my own devices in Microsoft Intune, and set up a shared mailbox and email aliases.</li>
+</ul></div>
+<div><h4>Problems I solved</h4><ul>
+<li>A username (UPN) change blocked by a duplicate proxy address: removed the alias with <code>Set-Mailbox</code>, then changed the UPN with Microsoft Graph <code>Update-MgUser</code>.</li>
+<li>PIM assignments failing in the portal with "role not found" in three browsers: ruled out permissions and accounts, then made the assignment through Microsoft Graph PowerShell.</li>
+<li>Audit logging blocked on a new tenant: traced it to a dehydrated organization and enabled organization customization.</li>
+<li>Version conflicts between the Exchange Online and Microsoft Graph PowerShell modules.</li>
+</ul></div>
+</div>
+<ul class="tags"><li>Exchange Online</li><li>Entra ID</li><li>Conditional Access</li><li>PIM</li><li>Intune</li><li>Microsoft Graph PowerShell</li><li>DNS</li></ul>
+</article>
+
+<article class="stop" style="--c:var(--red);--t:var(--redT)">
+<h3>Enterprise network at home</h3>
+<p class="meta">Network and security · Fortinet and Cisco</p>
+<div class="cols">
+<div><h4>What I built</h4><ul>
+<li>Run a Fortinet FortiGate 60E firewall, a Cisco ISR4221 router and Cisco Catalyst 2960X switches.</li>
+<li>Configured the FortiGate from the CLI and set up the Catalyst switch.</li>
+<li>Host Windows Server and Active Directory VMs on VMware and VirtualBox.</li>
+<li>Monitor the lab with Splunk and automate configuration with Ansible.</li>
+</ul></div>
+<div><h4>Problems I solved</h4><ul>
+<li>Recovered a bricked FortiGate 60E by reloading its firmware over TFTP from an Ubuntu server running tftpd-hpa.</li>
+<li>Bought used FortiGate hardware still registered to a previous owner's FortiCloud account, and worked with Fortinet support and the seller to resolve the ownership.</li>
+</ul></div>
+</div>
+<ul class="tags"><li>FortiGate</li><li>Cisco IOS</li><li>Switching and routing</li><li>Active Directory</li><li>Splunk</li><li>Ansible</li></ul>
+</article>
+
+<article class="stop" style="--c:var(--green);--t:var(--greenT)">
+<h3>DevOps challenge on AWS</h3>
+<p class="meta">Linux, automation and cloud · documented on GitHub</p>
+<div class="cols">
+<div><h4>What I built</h4><ul>
+<li>Worked through a six-day DevOps challenge, deploying an application with EC2, CodeArtifact and CodeDeploy.</li>
+<li>Protected the app on EC2 with Cloudflare Zero Trust, using Gateway DNS filtering and Access policies.</li>
+<li>Wrote up each day's work and what I learned.</li>
+</ul></div>
+<div><h4>Problems I solved</h4><ul>
+<li>Deployment issues caused by services in different regions (EC2 in ca-central-1, CodeArtifact in us-east-1).</li>
+<li>CodeDeploy deployment group targeting.</li>
+</ul></div>
+</div>
+<ul class="tags"><li>AWS EC2</li><li>CodeDeploy</li><li>CodeArtifact</li><li>Cloudflare Zero Trust</li></ul>
+</article>
+
+<article class="stop" style="--c:var(--green);--t:var(--greenT)">
+<h3>Linux administration</h3>
+<p class="meta">Linux, automation and cloud · Red Hat and Ubuntu</p>
+<div class="cols">
+<div><h4>What I did</h4><ul>
+<li>Completed the Red Hat System Administration I (RH124) curriculum and passed the finals.</li>
+<li>Managed packages with apt, cleaned up disk space, and set file permissions and setgid directories on Ubuntu VMs.</li>
+</ul></div>
+<div><h4>Next</h4><ul><li>Preparing for the RHCSA exam.</li></ul></div>
+</div>
+<ul class="tags"><li>RHEL</li><li>Ubuntu</li><li>Bash</li><li>Permissions</li></ul>
+</article>
+
+<article class="stop" style="--c:var(--amber);--t:var(--amberT)">
+<h3>Self-hosted service desk</h3>
+<p class="meta">Service desk · Freshdesk and osTicket</p>
+<div class="cols">
+<div><h4>What I built</h4><ul>
+<li>Self-hosted Freshdesk and osTicket to practise ticket intake, triage and resolution workflows.</li>
+<li>Documented the Freshdesk setup on LinkedIn.</li>
+</ul></div>
+<div><h4>Why it matters</h4><ul><li>Pairs with my ITIL training and hands-on use of NinjaOne and Jira, so I can follow a service desk's process from day one.</li></ul></div>
+</div>
+<ul class="tags"><li>Freshdesk</li><li>osTicket</li><li>ITIL</li></ul>
+</article>
+
+<article class="stop" style="--c:var(--amber);--t:var(--amberT)">
+<h3>Odoo ERP and point of sale for an automotive store</h3>
+<p class="meta">Business systems · Ghana · documented on GitHub</p>
+<div class="cols">
+<div><h4>What I built</h4><ul><li>Set up Odoo for an automotive store in Ghana, covering its business and point-of-sale needs.</li></ul></div>
+<div><h4>Write-up</h4><ul><li>Setup steps are documented on my GitHub, <a href="https://github.com/Steeeky">github.com/Steeeky</a>.</li></ul></div>
+</div>
+<ul class="tags"><li>Odoo</li><li>ERP</li><li>POS</li></ul>
+</article>
+
+</div></div></section>
+
+<style>
+.alt{background:var(--panel);border-block:1px solid var(--rule)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
+.job h3{font-size:22px}
+.job p{margin:4px 0 10px;color:var(--soft);font-weight:600}
+.job ul{margin:0;padding-left:20px}
+.job li{margin-bottom:6px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="experience"><div class="wrap">
+<h2 class="sechead">Experience</h2>
+<p class="lede">Where I've supported real users and clients.</p>
+<div class="two">
+<div class="job"><h3>IT Support intern</h3><p>Prairiemobile Communication, Winnipeg (managed service provider)</p><ul>
+<li>Administered Microsoft 365 and Azure AD for multiple client organizations.</li>
+<li>Worked with Microsoft Defender, SentinelOne EDR and Veeam backups.</li>
+<li>Monitored branch Wi-Fi with Cisco Meraki and supported the Amandy point-of-sale system.</li>
+</ul></div>
+<div class="job"><h3>Field Service Technician</h3><p>Tech Route, Winnipeg</p><ul>
+<li>Sole technician covering Winnipeg, handling printer and endpoint service calls on site.</li>
+<li>Diagnosed and repaired devices at client locations and worked directly with site contacts.</li>
+</ul></div>
+</div>
+</div></section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 48px}
+.sk{border-top:8px solid var(--c);padding-top:12px}
+.sk h3{font-size:20px;margin-bottom:6px}
+.sk p{margin:0;color:var(--soft)}
+@media(max-width:760px){.skills{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="skills"><div class="wrap">
+<h2 class="sechead">Skills</h2>
+<p class="lede">Grouped by the same lines as the map.</p>
+<div class="skills">
+<div class="sk" style="--c:var(--red)"><h3>Network and security</h3><p>Cisco routing and switching (CCNA), Fortinet FortiGate, VLANs, firewalls, TFTP firmware recovery, Splunk monitoring, Cisco Meraki, Microsoft Defender, SentinelOne</p></div>
+<div class="sk" style="--c:var(--blue)"><h3>Microsoft 365 and identity</h3><p>Exchange Online, Entra ID, Conditional Access, MFA and passkeys, PIM, Intune, Purview, Windows Server, Active Directory, Exchange Online and Graph PowerShell</p></div>
+<div class="sk" style="--c:var(--green)"><h3>Linux, automation and cloud</h3><p>Red Hat and Ubuntu Linux, Ansible, AWS (EC2, CodeDeploy, CodeArtifact), Azure fundamentals, Cloudflare Zero Trust, Python, SQL</p></div>
+<div class="sk" style="--c:var(--amber)"><h3>Service desk and business systems</h3><p>ITIL, Freshdesk, osTicket, NinjaOne, Jira, Veeam backups, Odoo ERP and POS, Amandy POS</p></div>
+</div>
+</div></section>
+
+<style>
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px}
+.cert{padding:16px;border-radius:12px;background:var(--bg);border:1px solid var(--rule)}
+.cert strong{display:block;font-size:20px;font-weight:800}
+.cert span{color:var(--soft);font-size:14px}
+.edu{margin-top:30px}
+.edu h3{font-size:22px;margin-bottom:10px}
+.edu p{margin:0 0 6px}
+.next{margin-top:24px;color:var(--soft)}
+</style>
+<section class="band alt" id="certs"><div class="wrap">
+<h2 class="sechead">Certifications and education</h2>
+<div class="certs">
+<div class="cert"><strong>CCNA</strong><span>Cisco</span></div>
+<div class="cert"><strong>Security+</strong><span>CompTIA</span></div>
+<div class="cert"><strong>AZ-900</strong><span>Microsoft Azure Fundamentals</span></div>
+<div class="cert"><strong>MS-900</strong><span>Microsoft 365 Fundamentals</span></div>
+<div class="cert"><strong>AB-900</strong><span>Microsoft Copilot and Agent Administration Fundamentals</span></div>
+<div class="cert"><strong>ITIL 5</strong><span>PeopleCert</span></div>
+</div>
+<div class="edu"><h3>Education</h3>
+<p><b>Diploma, Network and Systems Administrator</b>, Manitoba Institute of Trades and Technology (MITT), December 2025, GPA 3.8</p>
+<p><b>BSc Physics, Computer Science option</b>, Kwame Nkrumah University of Science and Technology (KNUST), Ghana</p>
+</div>
+<p class="next">Working toward in 2027: CCNP Enterprise, AZ-104 and RHCSA.</p>
+</div></section>
+
+<style>
+footer{background:var(--ink);color:var(--bg)}
+footer h2{font-size:clamp(30px,3.6vw,44px)}
+footer p{margin:10px 0 22px;opacity:.85;max-width:60ch}
+footer .btn{border-color:var(--bg)}
+footer .btn.main{background:var(--bg);color:var(--ink)}
+.small{margin-top:30px;font-size:14px;opacity:.7}
+</style>
+<footer class="band" id="contact"><div class="wrap">
+<h2>Let's talk</h2>
+<p>I'm looking for IT support, desktop support, and network or systems administration roles in Winnipeg, and I'm open to relocating.</p>
+<div class="cta"><a class="btn main" href="mailto:eopoku@opokulab.ca">eopoku@opokulab.ca</a><a class="btn" href="https://www.linkedin.com/in/emmanuel-opoku-94731a204">linkedin.com/in/emmanuel-opoku-94731a204</a><a class="btn" href="https://github.com/Steeeky">github.com/Steeeky</a></div>
+<p class="small">Emmanuel Opoku · Winnipeg, Manitoba, Canada</p>
+</div></footer>
+
+<script>
+{
+const lines=[
+ {c:'var(--red)',s:['FortiGate 60E','ISR4221','Catalyst 2960X','Splunk'],sh:['FortiGate','ISR4221','Catalyst','Splunk']},
+ {c:'var(--blue)',s:['Windows Server AD','Microsoft 365','Entra ID','Intune'],sh:['Server AD','M365','Entra ID','Intune']},
+ {c:'var(--green)',s:['Ubuntu and RHEL','Ansible','AWS EC2','Cloudflare Zero Trust'],sh:['Linux','Ansible','AWS','Cloudflare']},
+ {c:'var(--amber)',s:['Freshdesk','osTicket','Odoo'],sh:['Freshdesk','osTicket','Odoo']}
+];
+const el=document.getElementById('map');
+const draw=()=>{
+ const W=el.clientWidth,H=el.clientHeight;
+ const narrow=W<640;
+ const padL=narrow?18:34,padR=narrow?14:30;
+ const hubX=padL+(narrow?10:24),hubTop=H*0.14,hubBot=H*0.86;
+ const rows=lines.map((l,i)=>hubTop+(hubBot-hubTop)*i/(lines.length-1));
+ const bend=narrow?30:70;
+ const startX=hubX+bend+(narrow?6:20);
+ const endX=W-padR;
+ const lw=narrow?8:12;
+ let out='';
+ const midY=(hubTop+hubBot)/2;
+ lines.forEach((l,i)=>{
+  const y=rows[i];
+  const dy=y-midY,dx=Math.min(Math.abs(dy),bend);
+  const pts=[[hubX,midY+dy*0.35],[hubX+dx*0.4,midY+dy*0.35],[hubX+dx*0.4+Math.abs(dy*0.65),y]];
+  const bx=Math.max(pts[2][0],startX-10);
+  out+=`<path d="M${hubX} ${midY+dy*0.35} H${hubX+12} L${bx} ${y} H${endX}" fill="none" stroke="${l.c}" stroke-width="${lw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const n=l.s.length,span=endX-startX-(narrow?40:90);
+  l.s.forEach((name,j)=>{
+   const x=startX+(narrow?24:50)+span*j/(lines[0].s.length-1);
+   const r=narrow?7:10;
+   out+=`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--panel)" stroke="var(--ink)" stroke-width="${narrow?3:4}"/>`;
+   const label=narrow?l.sh[j]:name;
+   const above=narrow?(j%2===0):true;
+   const last=j===lines[0].s.length-1;
+   const anchor=narrow&&last?'end':'middle';
+   const tx=narrow&&last?x+r:x;
+   out+=`<text x="${tx}" y="${above?y-r-9:y+r+19}" text-anchor="${anchor}">${label}</text>`;
+  });
+ });
+ out+=`<rect x="${hubX-11}" y="${midY-(hubBot-hubTop)*0.35-14}" width="22" height="${(hubBot-hubTop)*0.7+28}" rx="11" fill="var(--panel)" stroke="var(--ink)" stroke-width="4"/>`;
+ out+=`<text class="hub" x="${hubX-11}" y="${hubTop-14}" text-anchor="start">OpokuLab</text>`;
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${out}</svg>`;
+};
+const mapObs=new ResizeObserver(draw);
+mapObs.observe(el);
+}
+</script>
+</body>
+</html>
