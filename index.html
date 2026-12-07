@@ -104,6 +104,8 @@ code{font-size:.92em;overflow-wrap:anywhere}
 .shots img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--rule)}
 .shots figcaption{font-size:14px;color:var(--soft);margin-top:6px}
 .meta a{color:inherit}
+.more{margin:14px 0 0;font-weight:600}
+.more a{color:var(--t)}
 @media(max-width:760px){.shots{grid-template-columns:minmax(0,1fr)}}
 
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.route{padding-left:36px}.route::before{left:8px;width:8px}.stop::before{left:-36px;width:24px;height:24px;border-width:5px}}
@@ -152,6 +154,10 @@ code{font-size:.92em;overflow-wrap:anywhere}
 <li>Also in the repo: Cisco Packet Tracer designs for a hotel, a university campus, a bank and a branch office.</li>
 </ul></div>
 </div>
+<div class="shots one">
+<figure><a href="images/capstone-vrrp.jpg"><img src="images/capstone-vrrp.jpg" alt="VRRP table showing virtual gateway addresses and router priorities for six VLANs" loading="lazy"></a><figcaption>The VRRP plan: both routers share a virtual gateway in every VLAN.</figcaption></figure>
+</div>
+<p class="more"><a href="gallery/capstone.html">See all 29 screenshots, with explanations</a></p>
 <ul class="tags"><li>VLANs</li><li>VRRP</li><li>Cisco ASA</li><li>Active Directory</li><li>DHCP and DNS</li><li>NPS and RADIUS</li><li>AD CS</li><li>Packet Tracer</li></ul>
 </article>
 
@@ -192,31 +198,30 @@ code{font-size:.92em;overflow-wrap:anywhere}
 <figure><a href="images/windows-raid5.jpg"><img src="images/windows-raid5.jpg" alt="Disk Management showing a RAID 5 volume across three dynamic disks" loading="lazy"></a><figcaption>RAID 5 volume across three disks in Disk Management.</figcaption></figure>
 <figure><a href="images/ubuntu-domain-join.jpg"><img src="images/ubuntu-domain-join.jpg" alt="Ubuntu terminal signed in with a domain account, showing domain group membership" loading="lazy"></a><figcaption>Ubuntu server signed in with a domain account after joining Active Directory.</figcaption></figure>
 </div>
+<p class="more"><a href="gallery/windows-server.html">See all 154 screenshots, with explanations</a></p>
 <ul class="tags"><li>Windows Server</li><li>Active Directory</li><li>Group Policy</li><li>DHCP</li><li>RAID</li><li>Linux domain join</li></ul>
 </article>
 
 <article class="stop" style="--c:var(--blue);--t:var(--blueT)">
-<h3>Exchange Server messaging labs</h3>
+<h3>Exchange Server and Microsoft 365 messaging labs</h3>
 <p class="meta">Microsoft and identity · <a href="https://github.com/Steeeky/Microsoft365_LAB">GitHub repo</a></p>
 <div class="cols">
 <div><h4>What I built</h4><ul>
-<li>Ran Exchange Server with a domain controller and a Windows 10 client in VMware.</li>
-<li>Renamed and moved mailbox databases and transaction logs to another drive, and created mailboxes in bulk.</li>
-<li>Delegated the Help Desk admin role with role-based access control (RBAC) and confirmed what the user could and couldn't change.</li>
+<li>Ran Exchange Server with a domain controller and a Windows client in VMware.</li>
+<li>Set up outbound mail flow with a send connector, the DNS records Exchange needs, and a certificate for the mail server.</li>
 <li>Set up public folders with different permission levels for different users.</li>
 </ul></div>
-<div><h4>Mail flow rules</h4><ul>
-<li>Tagged emails from outside the organization with [External] and a phishing warning.</li>
-<li>Rejected messages with executable attachments and notified the recipient.</li>
-<li>Added a company-wide email signature.</li>
-<li>Managed Exchange with PowerShell as well as the admin center.</li>
+<div><h4>Hybrid and cloud</h4><ul>
+<li>Synced on-premises Active Directory to Microsoft 365 with Microsoft Entra Connect, so the same users appear in the cloud.</li>
+<li>Connected to Exchange Online and Microsoft Graph with PowerShell to manage the tenant.</li>
 </ul></div>
 </div>
 <div class="shots">
-<figure><a href="images/exchange-rbac.jpg"><img src="images/exchange-rbac.jpg" alt="PowerShell output of Get-RoleGroup listing Exchange admin role groups" loading="lazy"></a><figcaption>Reviewing Exchange admin role groups with <code>Get-RoleGroup</code>.</figcaption></figure>
+<figure><a href="images/entra-connect.jpg"><img src="images/entra-connect.jpg" alt="Microsoft Entra Connect Sync configuration complete" loading="lazy"></a><figcaption>Microsoft Entra Connect finished syncing on-premises AD to Microsoft 365.</figcaption></figure>
 <figure><a href="images/exchange-public-folders.jpg"><img src="images/exchange-public-folders.jpg" alt="Exchange admin center setting owner permissions on a public folder" loading="lazy"></a><figcaption>Setting public folder permissions in the Exchange admin center.</figcaption></figure>
 </div>
-<ul class="tags"><li>Exchange Server</li><li>RBAC</li><li>Mail flow rules</li><li>Exchange Management Shell</li></ul>
+<p class="more"><a href="gallery/exchange.html">See all 19 screenshots, with explanations</a></p>
+<ul class="tags"><li>Exchange Server</li><li>Send connectors</li><li>Public folders</li><li>Entra Connect</li><li>Exchange Online PowerShell</li></ul>
 </article>
 
 <article class="stop" style="--c:var(--green);--t:var(--greenT)">
@@ -236,6 +241,7 @@ code{font-size:.92em;overflow-wrap:anywhere}
 <div class="shots one">
 <figure><a href="images/rhel-ssh.jpg"><img src="images/rhel-ssh.jpg" alt="Red Hat lab grader output showing SSH key authentication checks passing" loading="lazy"></a><figcaption>SSH hardening lab graded as PASS.</figcaption></figure>
 </div>
+<p class="more"><a href="gallery/rhel.html">See all 78 screenshots, with explanations</a></p>
 <ul class="tags"><li>RHEL</li><li>Bash</li><li>SSH</li><li>Permissions</li><li>systemd</li></ul>
 </article>
 
