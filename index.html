@@ -59,7 +59,7 @@ nav a:hover,nav a:focus-visible{text-decoration:underline;text-underline-offset:
 </div>
 <div>
 <div class="cta"><a class="btn main" href="mailto:eopoku@opokulab.ca">eopoku@opokulab.ca</a><a class="btn" href="https://www.linkedin.com/in/emmanuel-opoku-94731a204">LinkedIn</a><a class="btn" href="https://github.com/Steeeky">GitHub</a></div>
-<div class="facts"><div><strong>6</strong><span>certifications</span></div><div><strong>3.8</strong><span>GPA, MITT 2025</span></div><div><strong>9</strong><span>projects</span></div></div>
+<div class="facts"><div><strong>6</strong><span>certifications</span></div><div><strong>3.8</strong><span>GPA, MITT 2025</span></div><div><strong>10</strong><span>projects</span></div></div>
 </div>
 </div></header>
 
@@ -167,16 +167,17 @@ code{font-size:.92em;overflow-wrap:anywhere}
 <div class="cols">
 <div><h4>What I built</h4><ul>
 <li>Run a Fortinet FortiGate 60E firewall, a Cisco ISR4221 router and Cisco Catalyst 2960X switches.</li>
-<li>Configured the FortiGate from the CLI and set up the Catalyst switch.</li>
+<li>Configured the FortiGate from the CLI and set up the Catalyst switches with VLANs, trunk links and firewall rules between segments.</li>
 <li>Host Windows Server and Active Directory VMs on VMware and VirtualBox.</li>
-<li>Monitor the lab with Splunk and automate configuration with Ansible.</li>
+<li>Run Splunk Enterprise as a SIEM: ingested logs with the Universal Forwarder, wrote SPL searches, and built dashboards and alerts.</li>
+<li>Automate configuration with Ansible.</li>
 </ul></div>
 <div><h4>Problems I solved</h4><ul>
 <li>Recovered a bricked FortiGate 60E by reloading its firmware over TFTP from an Ubuntu server running tftpd-hpa.</li>
 <li>Bought used FortiGate hardware still registered to a previous owner's FortiCloud account, and worked with Fortinet support and the seller to resolve the ownership.</li>
 </ul></div>
 </div>
-<ul class="tags"><li>FortiGate</li><li>Cisco IOS</li><li>Switching and routing</li><li>Active Directory</li><li>Splunk</li><li>Ansible</li></ul>
+<ul class="tags"><li>FortiGate</li><li>Cisco IOS</li><li>Switching and routing</li><li>Active Directory</li><li>VLANs and trunking</li><li>Splunk SIEM</li><li>Ansible</li></ul>
 </article>
 
 <article class="stop" style="--c:var(--blue);--t:var(--blueT)">
@@ -232,6 +233,7 @@ code{font-size:.92em;overflow-wrap:anywhere}
 <li>Worked through the Red Hat System Administration I (RH124) labs and passed the finals.</li>
 <li>Managed files, users and groups, permissions, processes, services and daemons, networking and software packages from the command line.</li>
 <li>Completed two case studies across two servers.</li>
+<li>In my own home lab: SELinux, firewalld, systemd services, password ageing with chage, custom UIDs and GIDs, and I/O redirection.</li>
 </ul></div>
 <div><h4>Highlight</h4><ul>
 <li>Set up SSH key-based sign-in and blocked root and password logins on a server; the lab grader passed every check.</li>
@@ -242,7 +244,7 @@ code{font-size:.92em;overflow-wrap:anywhere}
 <figure><a href="images/rhel-ssh.jpg"><img src="images/rhel-ssh.jpg" alt="Red Hat lab grader output showing SSH key authentication checks passing" loading="lazy"></a><figcaption>SSH hardening lab graded as PASS.</figcaption></figure>
 </div>
 <p class="more"><a href="gallery/rhel.html">See all 78 screenshots, with explanations</a></p>
-<ul class="tags"><li>RHEL</li><li>Bash</li><li>SSH</li><li>Permissions</li><li>systemd</li></ul>
+<ul class="tags"><li>RHEL</li><li>Bash</li><li>SSH</li><li>Permissions</li><li>systemd</li><li>SELinux</li><li>firewalld</li></ul>
 </article>
 
 <article class="stop" style="--c:var(--green);--t:var(--greenT)">
@@ -250,17 +252,41 @@ code{font-size:.92em;overflow-wrap:anywhere}
 <p class="meta">Linux, automation and cloud · <a href="https://github.com/Steeeky/nextwork-web-project">GitHub repo</a></p>
 <div class="cols">
 <div><h4>What I built</h4><ul>
-<li>Developed a Java web app with Maven on an EC2 instance, editing it remotely from VS Code and versioning it on GitHub.</li>
-<li>Stored dependencies in AWS CodeArtifact and built the app with CodeBuild (<code>buildspec.yml</code>), producing a .war package.</li>
+<li>Developed a Java web app with Maven on an EC2 instance, editing it remotely from VS Code over SSH and versioning it on GitHub with a personal access token.</li>
+<li>Stored dependencies in AWS CodeArtifact, with Maven Central as the upstream and a least-privilege IAM role on the EC2 instance.</li>
+<li>Built the app with CodeBuild from GitHub (<code>buildspec.yml</code> install, pre-build, build and post-build phases), saving the .war package to S3 and logs to CloudWatch.</li>
 <li>Deployed it to Tomcat on EC2 with CodeDeploy (<code>appspec.yml</code>), using scripts to install dependencies and start and stop the server.</li>
 <li>Protected the app with Cloudflare Zero Trust, using Gateway DNS filtering and Access policies.</li>
 </ul></div>
 <div><h4>Problems I solved</h4><ul>
 <li>Deployment issues caused by services in different regions (EC2 in ca-central-1, CodeArtifact in us-east-1).</li>
 <li>CodeDeploy deployment group targeting.</li>
+<li>A small EC2 instance kept freezing and dropping my SSH session; adding swap space fixed it.</li>
 </ul></div>
 </div>
-<ul class="tags"><li>AWS EC2</li><li>CodeArtifact</li><li>CodeBuild</li><li>CodeDeploy</li><li>Maven</li><li>Cloudflare Zero Trust</li></ul>
+<div class="shots">
+<figure><a href="images/codebuild-success.jpg"><img src="images/codebuild-success.jpg" alt="AWS CodeBuild build status showing Succeeded" loading="lazy"></a><figcaption>A successful CodeBuild run, building the app from GitHub.</figcaption></figure>
+<figure><a href="images/gitlearner-cert.jpg"><img src="images/gitlearner-cert.jpg" alt="GitLearner Pro Level Git Mastery certificate of completion" loading="lazy"></a><figcaption>GitLearner Pro Level Git Mastery certificate, completed alongside this project.</figcaption></figure>
+</div>
+<p class="more"><a href="gallery/devops.html">See all 15 screenshots, with explanations</a></p>
+<ul class="tags"><li>AWS EC2</li><li>CodeArtifact</li><li>CodeBuild</li><li>CodeDeploy</li><li>Maven</li><li>Git and GitHub</li><li>IAM</li><li>Cloudflare Zero Trust</li></ul>
+</article>
+
+<article class="stop" style="--c:var(--green);--t:var(--greenT)">
+<h3>Self-hosted AI assistant with a RAG API</h3>
+<p class="meta">Linux, automation and cloud · Ollama, FastAPI and ChromaDB</p>
+<div class="cols">
+<div><h4>What I built</h4><ul>
+<li>Ran language models locally with Ollama (gemma3:1b and qwen2.5:0.5b), including a model with a custom persona, so no data leaves my machine.</li>
+<li>Built a retrieval-augmented generation (RAG) API with FastAPI: documents are embedded with nomic-embed-text, stored in ChromaDB, and the most relevant ones are passed to the model with each question.</li>
+<li>Tested the endpoints through the Swagger UI that FastAPI generates.</li>
+</ul></div>
+<div><h4>Problems I solved</h4><ul>
+<li>The API couldn't be reached at first; the host firewall was blocking its port, so I added a rule to allow it.</li>
+<li>Picked small models that run well on modest hardware.</li>
+</ul></div>
+</div>
+<ul class="tags"><li>Ollama</li><li>FastAPI</li><li>ChromaDB</li><li>RAG</li><li>Python</li></ul>
 </article>
 
 <article class="stop" style="--c:var(--amber);--t:var(--amberT)">
@@ -281,8 +307,8 @@ code{font-size:.92em;overflow-wrap:anywhere}
 <p class="meta">Service desk · Freshdesk and osTicket</p>
 <div class="cols">
 <div><h4>What I built</h4><ul>
-<li>Self-hosted Freshdesk and osTicket to practise ticket intake, triage and resolution workflows.</li>
-<li>Documented the Freshdesk setup on LinkedIn.</li>
+<li>Set up Freshdesk and osTicket to practise ticket intake, triage and resolution workflows.</li>
+<li>In Freshdesk: created agent roles, set up automated email notifications, and took tickets from submission to resolution.</li>
 </ul></div>
 <div><h4>Why it matters</h4><ul><li>Pairs with my ITIL training and hands-on use of NinjaOne and Jira, so I can follow a service desk's process from day one.</li></ul></div>
 </div>
@@ -327,9 +353,9 @@ code{font-size:.92em;overflow-wrap:anywhere}
 <h2 class="sechead">Skills</h2>
 <p class="lede">Grouped by the same lines as the map.</p>
 <div class="skills">
-<div class="sk" style="--c:var(--red)"><h3>Network and security</h3><p>Cisco routing and switching (CCNA), VLANs, VRRP, Cisco ASA, Fortinet FortiGate, RADIUS, TFTP firmware recovery, Splunk monitoring, Cisco Meraki, Microsoft Defender, SentinelOne</p></div>
+<div class="sk" style="--c:var(--red)"><h3>Network and security</h3><p>Cisco routing and switching (CCNA), VLANs, VRRP, Cisco ASA, Fortinet FortiGate, RADIUS, TFTP firmware recovery, Splunk SIEM (SPL, dashboards, alerts), Cisco Meraki, Microsoft Defender, SentinelOne</p></div>
 <div class="sk" style="--c:var(--blue)"><h3>Microsoft 365 and identity</h3><p>Exchange Online and Exchange Server, Entra ID, Conditional Access, MFA and passkeys, PIM, Intune, Purview, Windows Server, Active Directory, Group Policy, DHCP and DNS, AD CS, Exchange and Graph PowerShell</p></div>
-<div class="sk" style="--c:var(--green)"><h3>Linux, automation and cloud</h3><p>Red Hat and Ubuntu Linux, SSH hardening, Ansible, AWS (EC2, CodeArtifact, CodeBuild, CodeDeploy), Maven, Git, GitHub Pages, Azure fundamentals, Cloudflare Zero Trust, Python, SQL</p></div>
+<div class="sk" style="--c:var(--green)"><h3>Linux, automation and cloud</h3><p>Red Hat and Ubuntu Linux, SELinux and firewalld, SSH hardening, Ansible, AWS (EC2, IAM, CodeArtifact, CodeBuild, CodeDeploy), Maven, Git, GitHub Pages, Azure fundamentals, Cloudflare Zero Trust, Python, FastAPI, Ollama and RAG, SQL</p></div>
 <div class="sk" style="--c:var(--amber)"><h3>Service desk and business systems</h3><p>ITIL, Freshdesk, osTicket, NinjaOne, Jira, Veeam backups, Odoo ERP and POS, Amandy POS</p></div>
 </div>
 </div></section>
